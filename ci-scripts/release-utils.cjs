@@ -67,7 +67,8 @@ async function updateRootPackageJson(packageJson) {
 async function updateAppPackageJsons(packageJson) {
   const major = packageJson.version.split(".")[0]
   const rootPackageJson = JSON.parse(fs.readFileSync("package.json", "utf-8"))
-  const files = rootPackageJson.workspaces.packages
+  const { workspaces } = rootPackageJson
+  const files = (workspaces.packages ?? workspaces)
     .map((workspace) => `${workspace}/package.json`)
     .filter((file) => {
       const app = JSON.parse(fs.readFileSync(file, "utf-8"))
