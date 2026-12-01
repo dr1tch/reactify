@@ -136,11 +136,12 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+// npm can take 5+ minutes to serve a new version after publish.
 async function waitForPackage(
   name,
   version,
-  retryDelay = 5000,
-  maxRetries = 10
+  retryDelay = 10000,
+  maxRetries = 90
 ) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     if (checkPackageAvailability(name, version)) {
