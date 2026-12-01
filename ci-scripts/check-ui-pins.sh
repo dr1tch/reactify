@@ -17,7 +17,7 @@ for line in ui:2; do
   if [ -z "$src" ]; then
     continue
   fi
-  release=$(git log -1 --format=%h --grep="^\[Automatic\] @evercam/ui: release $major\." "$base..$head")
+  release=$(git log -1 --format=%h --grep="^\[Automatic\] [^ ]*: release $major\." "$base..$head")
   if [ -z "$release" ] || ! git merge-base --is-ancestor "$src" "$release"; then
     state=failure
     description="packages/$dir changed in $src after its last release. Re-run 'Build and Publish @evercam/ui'."
