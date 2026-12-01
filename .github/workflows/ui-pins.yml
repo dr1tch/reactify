@@ -1,0 +1,27 @@
+name: Check @evercam/ui pins
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Check pins are fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: bash ci-scripts/check-ui-pins.sh "$BASE" "$HEAD"
