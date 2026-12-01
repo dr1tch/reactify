@@ -53,7 +53,7 @@ jobs:
 
       - name: Publish Vue 3 line (2.x)
         if: steps.changes.outputs.vue3 == 'true'
-        run: node ci-scripts/ui-release.js ui
+        run: node ci-scripts/ui-release.cjs ui
 
       # The bot commit pushed above does not trigger ui-pins.yml, so post its status here.
       - name: Check pins are fresh
